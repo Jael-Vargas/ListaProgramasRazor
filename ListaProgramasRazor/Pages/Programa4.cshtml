@@ -1,0 +1,70 @@
+﻿@page
+@model ListaProgramasRazor.Pages.Programa4Model
+@{
+    ViewData["Title"] = "Programa 4 - Estadísticas de Arreglos";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Analizador Estadístico de Arreglos</h3>
+            <a href="/Programa4" class="btn btn-light btn-sm fw-bold">🔄 Generar Nuevos Números</a>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Este programa genera dinámicamente un arreglo de 20 enteros aleatorios (0-100) y calcula sus propiedades estadísticas fundamentales al cargar la página.</p>
+
+            <div class="mb-4">
+                <h5>Arreglo Aleatorio Original:</h5>
+                <div class="p-3 bg-light border rounded font-monospace fs-5 text-center text-primary">
+                    @string.Join(" ⸾ ", Model.ArregloAleatorio)
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h5>Arreglo Ordenado (Menor a Mayor):</h5>
+                <div class="p-3 bg-light border rounded font-monospace fs-5 text-center text-success">
+                    @string.Join("  ", Model.ArregloOrdenado)
+                </div>
+            </div>
+
+            <hr />
+
+            <h4 class="mb-3 text-secondary">Resultados del Análisis:</h4>
+            <div class="row text-center">
+                <div class="col-md-3 mb-3">
+                    <div class="card border-primary h-100">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Suma Total</h6>
+                            <h2 class="card-title text-primary font-weight-bold">@Model.Suma</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-success h-100">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Promedio (Media)</h6>
+                            <h2 class="card-title text-success font-weight-bold">@Model.Promedio</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-warning h-100">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Mediana</h6>
+                            <h2 class="card-title text-warning font-weight-bold">@Model.Mediana</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-danger h-100">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Moda</h6>
+                            <p class="card-text fw-bold text-danger mt-2">@Model.Moda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
