@@ -1,0 +1,67 @@
+﻿@page
+@model ListaProgramasRazor.Pages.Programa3Model
+@{
+    ViewData["Title"] = "Programa 3 - Teorema del Binomio";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">Evaluador de Expresión: (ax + by)ⁿ</h3>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Ingrese los valores numéricos correspondientes para resolver la igualdad mediante la sumatoria binomial.</p>
+
+            <form method="post">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="A" class="form-label">Valor de (a):</label>
+                        <input type="number" step="any" class="form-control" asp-for="A" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="X" class="form-label">Valor de (x):</label>
+                        <input type="number" step="any" class="form-control" asp-for="X" required />
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="B" class="form-label">Valor de (b):</label>
+                        <input type="number" step="any" class="form-control" asp-for="B" required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="Y" class="form-label">Valor de (y):</label>
+                        <input type="number" step="any" class="form-control" asp-for="Y" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="N" class="form-label">Exponente (n):</label>
+                        <input type="number" class="form-control" asp-for="N" min="0" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 fw-bold">Calcular Expresión</button>
+            </form>
+
+            @if (Model.ResultadoFinal.HasValue)
+            {
+                <hr class="my-4" />
+                <div class="row">
+                    <div class="col-md-12 text-center mb-4">
+                        <h4 class="text-secondary">Resultado de la Evaluación:</h4>
+                        <h2 class="display-4 text-success font-weight-bold">@Model.ResultadoFinal</h2>
+                    </div>
+
+                    <div class="col-md-12">
+                        <h5>Desglose paso a paso por término (Sumatoria):</h5>
+                        <ul class="list-group font-monospace">
+                            @foreach (var paso in Model.HistorialPasos)
+                            {
+                                <li class="list-group-item list-group-item-light">@paso</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

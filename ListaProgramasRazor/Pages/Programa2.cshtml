@@ -1,0 +1,46 @@
+﻿@page
+@model ListaProgramasRazor.Pages.Programa2Model
+@{
+    ViewData["Title"] = "Programa 2 - Cifrado César";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">Cifrador / Decifrador César (Alfabeto Latino de 25 letras)</h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="Mensaje" class="form-label">Mensaje a procesar:</label>
+                    <textarea class="form-control" asp-for="Mensaje" rows="3" placeholder="Ej. ALEA IACTA EST" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="Desplazamiento" class="form-label">Posiciones de desplazamiento (n):</label>
+                        <input type="number" class="form-control" asp-for="Desplazamiento" min="0" value="3" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Operación a realizar:</label>
+                        <select class="form-select" asp-for="Operacion" required>
+                            <option value="codificar">Codificar Mensaje</option>
+                            <option value="decodificar">Decodificar Mensaje</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Procesar Mensaje</button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.Resultado))
+            {
+                <hr class="my-4" />
+                <div class="alert alert-info">
+                    <h4 class="alert-heading">Texto Resultante:</h4>
+                    <p class="fs-4 mb-0 font-monospace">@Model.Resultado</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
